@@ -82,6 +82,7 @@
   /* ---------- BASE ---------- */
   *,*::before,*::after{ box-sizing:border-box; }
   html,body{ margin:0; }
+  body{ display:flow-root; } /* evita que el margen del último bloque se escape del body y no se cuente en la altura */
   body{ overflow-x:clip; } /* clip y no hidden: hidden convierte al body en contenedor con scroll propio y aparece una barra dentro del iframe */
   main{ overflow-x:clip; }
   .hero-cat,.need-cat,.why-cat,.mix-bowl{ height:auto; max-width:none; }
@@ -802,7 +803,7 @@
   if (enIframe) {
     var ultimo = 0;
     function avisar(){
-      var h = document.documentElement.scrollHeight;
+      var h = Math.ceil(document.body.getBoundingClientRect().height); /* body y no documentElement: este último nunca baja del alto del iframe, así que no achicaba */
       if (Math.abs(h - ultimo) < 2) return;
       ultimo = h;
       window.parent.postMessage({ type: 'puppis-gatos:height', height: h }, '*');
