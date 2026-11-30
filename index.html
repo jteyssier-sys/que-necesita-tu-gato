@@ -811,6 +811,8 @@
     window.addEventListener('resize', avisar);
     document.addEventListener('click', function(){ setTimeout(avisar, 50); }, true);
     if (window.ResizeObserver) new ResizeObserver(avisar).observe(document.body);
+    /* Si GTM carga después del primer aviso, al recibir el ack se reenvía la altura */
+    window.addEventListener('message', function(e){ if (e.data && e.data.type === 'puppis-gatos:ack') { ultimo = 0; avisar(); } });
   }
 })();
 </script>
