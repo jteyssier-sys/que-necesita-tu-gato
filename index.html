@@ -739,6 +739,13 @@
        el ack podía llegar antes de que cargara el iframe y se perdía → el chip no scrolleaba. */
     if (enIframe) {
       var top = el.getBoundingClientRect().top + window.pageYOffset;
+      /* Mobile/tablet: el header de VTEX mide ~60px y GTM descuenta 90 → sumado al padding de la sección,
+         el panel quedaba ~50px abajo y asomaba la última fila de chips. Ahí apuntamos al panel visible,
+         para que quede ~16px debajo del header. Desktop (header ~120px) sigue igual. */
+      if (window.innerWidth < 1025) {
+        var panel = el.querySelector('.need-panel:not([hidden])');
+        if (panel) top = panel.getBoundingClientRect().top + window.pageYOffset - 14;
+      }
       window.parent.postMessage({ type: 'puppis-gatos:scroll', top: top }, '*');
     } else {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
