@@ -414,6 +414,25 @@
     .chip .t{ margin:0; font-size:.84rem; line-height:1.15; }
     .chip .s{ display:none; } /* la bajada se ve en el módulo; acá suma alto sin ayudar a elegir */
     .dots[data-for=".chips"], .dots[data-for=".why-grid"]{ display:none; }
+    /* Panel de cada chip en ~1 pantalla (01/12): antes medía 914–962px en 390px de ancho.
+       FAQ en acordeón (pregunta visible, respuesta al tocar), texto y lista más compactos. */
+    .need-panel{ padding:22px 16px 20px; }
+    .need-txt > p{ font-size:.92rem; line-height:1.45; margin-top:10px; }
+    .need-txt .check-list{ margin-top:14px; gap:8px; }
+    .check-list li{ font-size:.92rem; line-height:1.4; padding-left:28px; }
+    .check-list li::before{ width:18px; height:18px; background-size:12px; top:1px; }
+    .micro-faq{ gap:8px; margin-top:18px; }
+    .micro-faq div{ padding:12px 14px; }
+    .micro-faq b{ margin:0; font-size:.9rem; line-height:1.35; cursor:pointer; position:relative; padding-right:26px; }
+    .micro-faq b::after{
+      content:"+"; position:absolute; right:0; top:50%; transform:translateY(-50%);
+      width:20px; height:20px; border-radius:50%; background:var(--bg-soft); color:var(--blue-dark);
+      font-size:1rem; line-height:20px; text-align:center; font-weight:900;
+    }
+    .micro-faq .a{ display:none; margin-top:8px; font-size:.88rem; line-height:1.45; }
+    .micro-faq div.open .a{ display:block; }
+    .micro-faq div.open b::after{ content:"\2212"; }
+    .need-ctas{ margin-top:18px; }
     .why-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; overflow:visible; margin:22px 0 0; padding:0; }
     .why-card{ flex:none; min-height:0; padding:16px 8px 14px; }
     .why-ic{ transform:scale(.85); margin-bottom:4px; }
@@ -750,6 +769,18 @@
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
+
+  /* ---- Micro-FAQ: la respuesta va en un span para poder plegarla en mobile (acordeón) ---- */
+  document.querySelectorAll('.micro-faq > div').forEach(function(box){
+    var q = box.querySelector('b'); if (!q) return;
+    var a = document.createElement('span'); a.className = 'a';
+    while (q.nextSibling) a.appendChild(q.nextSibling);
+    box.appendChild(a);
+    q.setAttribute('role','button'); q.setAttribute('tabindex','0'); q.setAttribute('aria-expanded','false');
+    function toggle(){ var o = box.classList.toggle('open'); q.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+    q.addEventListener('click', toggle);
+    q.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
 
   /* ---- Tabs de necesidades ---- */
   var chips = document.querySelectorAll('.chip');
