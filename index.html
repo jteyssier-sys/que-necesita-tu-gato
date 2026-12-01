@@ -402,16 +402,9 @@
   }
   /* ===== MOBILE (versión elegida, ex "v2") =====
      Chips en grilla de 2 columnas sin bajada + "¿Por qué elegir Puppis?" 2x2. */
-  @media (max-width:600px){
-    /* Chips en UNA fila con scroll horizontal (01/12): la grilla 2x4 ocupaba casi una pantalla.
-       Se ven ~2,3 chips para que se note que hay más; los puntos de abajo marcan la posición. */
-    .chips{
-      display:flex; gap:10px; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
-      margin:24px -18px 0; padding:6px 18px 10px; scroll-padding:0 18px; scrollbar-width:none;
-    }
-    .chips::-webkit-scrollbar{ display:none; }
+  @media (max-width:600px){    .chips{ display:grid; grid-template-columns:1fr 1fr; gap:10px; overflow:visible; margin:28px 0 0; padding:0; }
     .chip{
-      flex:0 0 42%; scroll-snap-align:start; min-height:60px; padding:10px 10px; display:grid; grid-template-columns:40px 1fr;
+      flex:none; min-height:60px; padding:10px 10px; display:grid; grid-template-columns:40px 1fr;
       column-gap:10px; align-items:center; text-align:left; border-radius:14px;
     }
     .chip:hover{ transform:none; }
@@ -420,8 +413,7 @@
     .chip .tile{ grid-row:auto; }
     .chip .t{ margin:0; font-size:.84rem; line-height:1.15; }
     .chip .s{ display:none; } /* la bajada se ve en el módulo; acá suma alto sin ayudar a elegir */
-    .dots[data-for=".why-grid"]{ display:none; }
-    .dots[data-for=".chips"]{ display:flex; margin-top:6px; }
+    .dots[data-for=".chips"], .dots[data-for=".why-grid"]{ display:none; }
     .why-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; overflow:visible; margin:22px 0 0; padding:0; }
     .why-card{ flex:none; min-height:0; padding:16px 8px 14px; }
     .why-ic{ transform:scale(.85); margin-bottom:4px; }
